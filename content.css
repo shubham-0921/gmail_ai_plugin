@@ -1,0 +1,93 @@
+.ghs-tooltip {
+  position: absolute;
+  z-index: 999999;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: #ffffff;
+  color: #202124;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow: hidden;
+  animation: ghs-fade-in 0.12s ease-out;
+}
+
+@keyframes ghs-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ghs-header {
+  padding: 10px 14px 6px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #1a73e8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px solid #f1f3f4;
+  padding-bottom: 8px;
+}
+
+.ghs-body {
+  padding: 10px 14px;
+  color: #3c4043;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.ghs-body.ghs-error {
+  color: #d93025;
+}
+
+.ghs-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5f6368;
+}
+
+.ghs-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #dadce0;
+  border-top-color: #1a73e8;
+  border-radius: 50%;
+  display: inline-block;
+  animation: ghs-spin 0.7s linear infinite;
+}
+
+@keyframes ghs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ghs-footer {
+  padding: 6px 14px 10px;
+  font-size: 11px;
+  color: #80868b;
+  border-top: 1px solid #f1f3f4;
+  padding-top: 6px;
+}
+
+.ghs-footer a,
+.ghs-body a {
+  color: #1a73e8;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ghs-footer a:hover,
+.ghs-body a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body {
+      width: 260px;
+      font-family: -apple-system, "Google Sans", Roboto, Arial, sans-serif;
+      padding: 16px;
+      color: #202124;
+    }
+    h2 { font-size: 15px; margin: 0 0 8px; }
+    p { font-size: 13px; color: #5f6368; margin: 0 0 12px; }
+    .row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; }
+    .dot.ok { background: #188038; }
+    .dot.warn { background: #f9ab00; }
+    button {
+      width: 100%;
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Gmail Hover Summary</h2>
+  <p>Hover over any email in your Gmail inbox to see a Claude-generated summary.</p>
+  <div class="row"><span class="dot" id="keyDot"></span><span id="keyText">Checking API key…</span></div>
+  <div class="row"><span class="dot" id="gmailDot"></span><span id="gmailText">Checking Gmail connection…</span></div>
+  <button id="openOptions">Open settings</button>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Gmail Hover Summary — Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, "Google Sans", Roboto, Arial, sans-serif;
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 20px;
+      color: #202124;
+    }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    p.sub { color: #5f6368; margin-top: 0; }
+    .card {
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { background: #1765cc; }
+    button.secondary {
+      background: white;
+      color: #1a73e8;
+      border: 1px solid #1a73e8;
+    }
+    button.secondary:hover { background: #f1f6fe; }
+    .status { margin-top: 10px; font-size: 13px; }
+    .status.ok { color: #188038; }
+    .status.err { color: #d93025; }
+    ol { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: #f1f3f4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+    .ext-id {
+      font-family: monospace;
+      background: #f1f3f4;
+      padding: 8px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 8px 0;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gmail Hover Summary</h1>
+  <p class="sub">Configure your Claude API key and connect Gmail to enable full-email summaries on hover.</p>
+
+  <div class="card">
+    <label for="apiKey">Claude API key</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off" />
+    <button id="saveKey">Save key</button>
+    <div id="keyStatus" class="status"></div>
+    <p class="sub" style="margin-top: 14px;">
+      Get a key from the
+      <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Anthropic Console</a>.
+      It's stored only in this browser's local extension storage and is sent directly from
+      your browser to <code>api.anthropic.com</code> — never to any server of ours.
+    </p>
+  </div>
+
+  <div class="card">
+    <label>Gmail access</label>
+    <p class="sub">Connect your Google account so the extension can read full email bodies (not just the inbox preview snippet) for more accurate summaries.</p>
+    <button id="connectGmail">Connect Gmail</button>
+    <button id="disconnectGmail" class="secondary">Disconnect</button>
+    <div id="gmailStatus" class="status"></div>
+  </div>
+
+  <div class="card">
+    <label>One-time setup: Google OAuth Client ID</label>
+    <p class="sub">
+      Gmail access requires a free Google Cloud OAuth client ID tied to this extension.
+      Do this once:
+    </p>
+    <ol>
+      <li>This extension's ID is: <div class="ext-id" id="extId">loading…</div></li>
+      <li>Go to <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console → Credentials</a> (create a project if you don't have one).</li>
+      <li>Click <strong>Create Credentials → OAuth client ID</strong>.</li>
+      <li>If prompted, configure the <strong>OAuth consent screen</strong> first (External, add your own email as a test user, add scope <code>gmail.readonly</code>).</li>
+      <li>For Application type, choose <strong>Chrome Extension</strong>.</li>
+      <li>Paste the Extension ID shown above into the "Item ID" field, and create the client.</li>
+      <li>Copy the generated <strong>Client ID</strong> (ends in <code>.apps.googleusercontent.com</code>).</li>
+      <li>Open <code>manifest.json</code> in this extension's folder, and replace <code>YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com</code> under <code>oauth2.client_id</code> with your copied Client ID.</li>
+      <li>Go to <code>chrome://extensions</code> and click the reload icon on this extension.</li>
+      <li>Come back here and click <strong>Connect Gmail</strong> above.</li>
+    </ol>
+    <p class="sub">Until this is set up, hover summaries will still work using the short preview text visible in your inbox list — just less detailed.</p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
